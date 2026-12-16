@@ -804,13 +804,20 @@ export default function QuotesModule({
 
     y += 15;
     if (quote.depositRequired && Number(quote.depositAmount) > 0) {
-      ensurePageSpace(8);
+      ensurePageSpace(14);
+      const depositPaid = Number(quote.depositAmount) || 0;
+      const balanceDue = Math.max(0, (Number(quote.grandTotal) || 0) - depositPaid);
+
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
-      doc.setTextColor(5, 120, 80);
-      doc.text("Deposit due upfront (part of total):", totalsLeftX + 3, y + 3);
-      doc.text(`${currency} ${Number(quote.depositAmount).toLocaleString()}`, totalsValX, y + 3, { align: "right" });
-      y += 8;
+      doc.setTextColor(0, 0, 0);
+      doc.text("DEPOSIT PAID:", totalsLeftX + 3, y + 3);
+      doc.text(`${currency} ${depositPaid.toLocaleString()}`, totalsValX, y + 3, { align: "right" });
+      y += 6;
+
+      doc.text("BALANCE DUE:", totalsLeftX + 3, y + 3);
+      doc.text(`${currency} ${balanceDue.toLocaleString()}`, totalsValX, y + 3, { align: "right" });
+      y += 6;
     }
 
     // Terms & Conditions Block
@@ -1071,12 +1078,20 @@ export default function QuotesModule({
     doc.text(`${currency} ${(Number(quote.grandTotal) || 0).toLocaleString()}`, totalsValueX - 1, y + 7, { align: 'right' });
     y += 18;
     if (quote.depositRequired && Number(quote.depositAmount) > 0) {
-      ensureSpace(7);
+      ensureSpace(14);
+      const depositPaid = Number(quote.depositAmount) || 0;
+      const balanceDue = Math.max(0, (Number(quote.grandTotal) || 0) - depositPaid);
+
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.5);
-      doc.setTextColor(5, 120, 80);
-      doc.text(`Deposit due upfront (part of total): ${currency} ${Number(quote.depositAmount).toLocaleString()}`, totalsX, y);
-      y += 7;
+      doc.setTextColor(0, 0, 0);
+      doc.text('DEPOSIT PAID:', totalsX, y);
+      doc.text(`${currency} ${depositPaid.toLocaleString()}`, totalsValueX - 1, y, { align: 'right' });
+      y += 6;
+
+      doc.text('BALANCE DUE:', totalsX, y);
+      doc.text(`${currency} ${balanceDue.toLocaleString()}`, totalsValueX - 1, y, { align: 'right' });
+      y += 6;
     }
 
     if (quote.notes?.trim()) {

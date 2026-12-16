@@ -808,7 +808,7 @@ export default function QuotesModule({
       const depositPaid = Number(quote.depositAmount) || 0;
       const balanceDue = Math.max(0, (Number(quote.grandTotal) || 0) - depositPaid);
 
-      doc.setFont("helvetica", "bold");
+      doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
       doc.setTextColor(0, 0, 0);
       doc.text("DEPOSIT PAID:", totalsLeftX + 3, y + 3);
@@ -1082,7 +1082,7 @@ export default function QuotesModule({
       const depositPaid = Number(quote.depositAmount) || 0;
       const balanceDue = Math.max(0, (Number(quote.grandTotal) || 0) - depositPaid);
 
-      doc.setFont('helvetica', 'bold');
+      doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
       doc.setTextColor(0, 0, 0);
       doc.text('DEPOSIT PAID:', totalsX, y);
@@ -1394,7 +1394,7 @@ export default function QuotesModule({
       const depositPaid = Number(quote.depositAmount) || 0;
       const balanceDue = Math.max(0, (Number(quote.grandTotal) || 0) - depositPaid);
 
-      doc.setFont('helvetica', 'bold');
+      doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
       doc.setTextColor(0, 0, 0);
       doc.text('DEPOSIT PAID:', totalsLabelX, y + 2);
@@ -1974,11 +1974,11 @@ export default function QuotesModule({
                 </div>
                 {includeDeposit && Number(depositAmount) > 0 && (
                   <>
-                    <div className="flex justify-between py-1 px-2 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">
+                    <div className="flex justify-between py-2 text-xs text-gray-500">
                       <span>Deposit Paid</span>
-                      <span>{currency} {Number(depositAmount).toLocaleString()}</span>
+                      <span className="font-semibold text-gray-800">{currency} {Number(depositAmount).toLocaleString()}</span>
                     </div>
-                    <div className="flex justify-between py-1 text-xs text-gray-600">
+                    <div className="flex justify-between py-2 text-xs text-gray-500">
                       <span>Balance Due</span>
                       <span className="font-semibold text-gray-800">{currency} {Math.max(0, getTotals().grandTotal - Number(depositAmount)).toLocaleString()}</span>
                     </div>

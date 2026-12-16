@@ -70,13 +70,24 @@ export default function Dashboard({
     }).format(val);
   };
 
-  const renderSparkline = (type: "up" | "down" | "flat") => {
-    const color = type === "up" ? "#10B981" : type === "down" ? "#EF4444" : "#F59E0B";
-    const points = type === "up" 
-      ? "0,20 15,18 30,12 45,15 60,8 75,10 90,2"
-      : type === "down"
-      ? "0,2 15,6 30,15 45,10 60,18 75,14 90,20"
-      : "0,12 15,10 30,14 45,12 60,11 75,13 90,12";
+  const renderSparkline = (values: number[], favorableDirection: "up" | "down" = "up") => {
+    const safeValues = values.length > 0 ? values : [0];
+    const max = Math.max(...safeValues);
+    const min = Math.min(...safeValues);
+    const range = max - min;
+
+    const points = safeValues.map((value, index) => {
+      const x = safeValues.length === 1 ? 45 : (index / (safeValues.length - 1)) * 90;
+      const y = range === 0 ? 12 : 18 - ((value - min) / range) * 16;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+
+    const first = safeValues[0] || 0;
+    const last = safeValues[safeValues.length - 1] || 0;
+    const changed = Math.abs(last - first) > 0.0001;
+    const isFavorable = favorableDirection === "down" ? last <= first : last >= first;
+    const color = !changed ? "#F59E0B" : isFavorable ? "#10B981" : "#EF4444";
+
     return (
       <svg className="w-14 sm:w-16 h-7 sm:h-8 overflow-visible shrink-0" viewBox="0 0 90 20">
         <polyline
@@ -195,13 +206,99 @@ export default function Dashboard({
     ? Math.round((stats.totalPaid / (stats.totalPaid + stats.totalOutstanding)) * 100) 
     : 100;
 
+  const monthlyTrendPeriods = Array.from({ length: 6 }, (_, index) => {
+    const date = new Date(curYear, curMonth + index - 5, 1);
+    return { year: date.getFullYear(), month: date.getMonth() };
+  });
+
+  const monthlyPaidTrend = monthlyTrendPeriods.map(period =>
+    (invoices || []).reduce((total, invoice) => {
+      if (invoice.payments && invoice.payments.length > 0) {
+        return total + invoice.payments.reduce((sum, payment) => {
+          if (!payment.paymentDate) return sum;
+          const date = new Date(payment.paymentDate);
+          return date.getFullYear() === period.year && date.getMonth() === period.month
+            ? sum + (Number(payment.amountPaid) || 0)
+            : sum;
+        }, 0);
+      }
+      const dateStr = invoice.issueDate || (invoice as any).date;
+      if (!dateStr) return total;
+      const date = new Date(dateStr);
+      const paid = Math.max(0, (Number(invoice.grandTotal) || 0) - (Number(invoice.balanceRemaining) || 0));
+      return date.getFullYear() === period.year && date.getMonth() === period.month ? total + paid : total;
+    }, 0)
+  );
+
+  const monthlyInvoicedTrend = monthlyTrendPeriods.map(period =>
+    (invoices || []).reduce((total, invoice) => {
+      const dateStr = invoice.issueDate || (invoice as any).date;
+      if (!dateStr) return total;
+      const date = new Date(dateStr);
+      return date.getFullYear() === period.year && date.getMonth() === period.month
+        ? total + (Number(invoice.grandTotal) || 0)
+        : total;
+    }, 0)
+  );
+
+  const monthlyOutstandingTrend = monthlyTrendPeriods.map(period =>
+    (invoices || []).reduce((total, invoice) => {
+      const dateStr = invoice.issueDate || (invoice as any).date;
+      if (!dateStr) return total;
+      const date = new Date(dateStr);
+      return date.getFullYear() === period.year && date.getMonth() === period.month
+        ? total + (Number(invoice.balanceRemaining) || 0)
+        : total;
+    }, 0)
+  );
+
+  const monthlyActiveClientsTrend = monthlyTrendPeriods.map(period =>
+    (clients || []).filter(client => {
+      if (client.status !== "active" || !client.lastActivity) return false;
+      const date = new Date(client.lastActivity);
+      return date.getFullYear() === period.year && date.getMonth() === period.month;
+    }).length
+  );
+
+  const monthlyQuotesTrend = monthlyTrendPeriods.map(period =>
+    (quotes || []).filter(quote => {
+      const dateStr = quote.quoteDate || (quote as any).date;
+      if (!dateStr) return false;
+      const date = new Date(dateStr);
+      return date.getFullYear() === period.year && date.getMonth() === period.month;
+    }).length
+  );
+
+  const monthlyConversionTrend = monthlyTrendPeriods.map(period => {
+    const monthQuotes = (quotes || []).filter(quote => {
+      const dateStr = quote.quoteDate || (quote as any).date;
+      if (!dateStr) return false;
+      const date = new Date(dateStr);
+      return date.getFullYear() === period.year && date.getMonth() === period.month;
+    });
+    if (monthQuotes.length === 0) return 0;
+    return (monthQuotes.filter(quote => quote.status === "converted").length / monthQuotes.length) * 100;
+  });
+
+  const monthlyAvgInvoiceTrend = monthlyTrendPeriods.map(period => {
+    const monthInvoices = (invoices || []).filter(invoice => {
+      const dateStr = invoice.issueDate || (invoice as any).date;
+      if (!dateStr) return false;
+      const date = new Date(dateStr);
+      return date.getFullYear() === period.year && date.getMonth() === period.month;
+    });
+    if (monthInvoices.length === 0) return 0;
+    return monthInvoices.reduce((sum, invoice) => sum + (Number(invoice.grandTotal) || 0), 0) / monthInvoices.length;
+  });
+
   const statCards = [
     {
       title: "Payments Received",
       value: formatCur(displayPaid),
       momValue: `${paidMomPct >= 0 ? '+' : ''}${paidMomPct.toFixed(1)}% vs last mo`,
       momIsPositive: paidMomPct >= 0,
-      sparkline: paidMomPct >= 0 ? "up" : "down",
+      sparkline: monthlyPaidTrend,
+      sparklineDirection: "up" as const,
       icon: DollarSign,
       color: "from-emerald-50 to-teal-50 border-emerald-100 text-emerald-600",
       accent: "#10B981"
@@ -211,7 +308,8 @@ export default function Dashboard({
       value: formatCur(displayInvoiced),
       momValue: `${invoicedMomPct >= 0 ? '+' : ''}${invoicedMomPct.toFixed(1)}% vs last mo`,
       momIsPositive: invoicedMomPct >= 0,
-      sparkline: invoicedMomPct >= 0 ? "up" : "down",
+      sparkline: monthlyInvoicedTrend,
+      sparklineDirection: "up" as const,
       icon: Receipt,
       color: "from-purple-50 to-indigo-50 border-purple-100 text-purple-600",
       accent: "#6B46C1"
@@ -221,7 +319,8 @@ export default function Dashboard({
       value: formatCur(displayOutstanding),
       momValue: `${outstandingRatio.toFixed(1)}% of billed`,
       momIsPositive: outstandingRatio <= 25,
-      sparkline: outstandingRatio <= 25 ? "down" : "up",
+      sparkline: monthlyOutstandingTrend,
+      sparklineDirection: "down" as const,
       icon: Clock,
       color: "from-amber-50 to-orange-50 border-amber-100 text-amber-600",
       accent: "#D4AF37"
@@ -231,7 +330,8 @@ export default function Dashboard({
       value: stats.activeClientsCount.toString(),
       momValue: `Active Accounts`,
       momIsPositive: true,
-      sparkline: "up",
+      sparkline: monthlyActiveClientsTrend,
+      sparklineDirection: "up" as const,
       icon: Users,
       color: "from-blue-50 to-cyan-50 border-blue-100 text-blue-600",
       accent: "#3B82F6"
@@ -241,7 +341,8 @@ export default function Dashboard({
       value: displayQuotes.toString(),
       momValue: `${quotesMomPct >= 0 ? '+' : ''}${quotesMomPct.toFixed(1)}% vs last mo`,
       momIsPositive: quotesMomPct >= 0,
-      sparkline: quotesMomPct >= 0 ? "up" : "down",
+      sparkline: monthlyQuotesTrend,
+      sparklineDirection: "up" as const,
       icon: FileText,
       color: "from-pink-50 to-rose-50 border-pink-100 text-pink-600",
       accent: "#EC4899"
@@ -251,7 +352,8 @@ export default function Dashboard({
       value: `${stats.conversionRate.toFixed(1)}%`,
       momValue: `${quotes.filter(q => q.status === "converted").length} Converted`,
       momIsPositive: true,
-      sparkline: "flat",
+      sparkline: monthlyConversionTrend,
+      sparklineDirection: "up" as const,
       icon: Percent,
       color: "from-indigo-50 to-violet-50 border-indigo-100 text-indigo-600",
       accent: "#8B5CF6"
@@ -261,7 +363,8 @@ export default function Dashboard({
       value: formatCur(displayAvgInvoiceValue),
       momValue: `Per Deal`,
       momIsPositive: true,
-      sparkline: "up",
+      sparkline: monthlyAvgInvoiceTrend,
+      sparklineDirection: "up" as const,
       icon: TrendingUp,
       color: "from-[#80237E]/10 to-purple-50 border-[#80237E]/20 text-[#80237E]",
       accent: "#80237E"
@@ -467,7 +570,7 @@ Provide 3 key business insights and 2 actionable recommendations for increasing 
 
                 <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-50 flex items-center justify-between">
                   <span className="text-[10px] text-gray-400 font-medium whitespace-nowrap">Activity Sparkline</span>
-                  {renderSparkline(card.sparkline as any)}
+                  {renderSparkline(card.sparkline as number[], (card.sparklineDirection || "up") as "up" | "down")}
                 </div>
               </div>
             );

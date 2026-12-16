@@ -1375,12 +1375,20 @@ export default function QuotesModule({
 
     y += 8;
     if (quote.depositRequired && Number(quote.depositAmount) > 0) {
-      ensurePageSpace(8);
+      ensurePageSpace(14);
+      const depositPaid = Number(quote.depositAmount) || 0;
+      const balanceDue = Math.max(0, (Number(quote.grandTotal) || 0) - depositPaid);
+
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.5);
-      doc.setTextColor(5, 120, 80);
-      doc.text(`Deposit due upfront (part of total): ${currency} ${Number(quote.depositAmount).toLocaleString()}`, margin, y);
-      y += 7;
+      doc.setTextColor(0, 0, 0);
+      doc.text('DEPOSIT PAID:', totalsLabelX, y + 2);
+      doc.text(`${currency} ${depositPaid.toLocaleString()}`, totalAlignX, y + 2, { align: 'right' });
+      y += 6;
+
+      doc.text('BALANCE DUE:', totalsLabelX, y + 2);
+      doc.text(`${currency} ${balanceDue.toLocaleString()}`, totalAlignX, y + 2, { align: 'right' });
+      y += 6;
     }
 
     ensurePageSpace(20);

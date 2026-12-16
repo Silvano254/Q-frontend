@@ -1973,10 +1973,16 @@ export default function QuotesModule({
                   <span className="text-lg text-gray-900">{currency} {getTotals().grandTotal.toLocaleString()}</span>
                 </div>
                 {includeDeposit && Number(depositAmount) > 0 && (
-                  <div className="flex justify-between py-2 px-2 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">
-                    <span>Deposit due upfront (part of total)</span>
-                    <span>{currency} {Number(depositAmount).toLocaleString()}</span>
-                  </div>
+                  <>
+                    <div className="flex justify-between py-1 px-2 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">
+                      <span>Deposit Paid</span>
+                      <span>{currency} {Number(depositAmount).toLocaleString()}</span>
+                    </div>
+                    <div className="flex justify-between py-1 text-xs text-gray-600">
+                      <span>Balance Due</span>
+                      <span className="font-semibold text-gray-800">{currency} {Math.max(0, getTotals().grandTotal - Number(depositAmount)).toLocaleString()}</span>
+                    </div>
+                  </>
                 )}
               </div>
 

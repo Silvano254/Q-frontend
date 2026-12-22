@@ -30,27 +30,27 @@ export default function SeasonalLogo({ alt, className, imageClassName = "" }: Se
           viewBox="0 0 64 54"
           className="pointer-events-none absolute top-1/2 right-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
         >
-          {/* Hat brim - white fur trim at the bottom */}
+          {/* Hat brim - white fur trim at the bottom, wraps around the logo */}
           <path
-            d="M12 44 C12 44 44 44 44 44 C44 44 44 52 44 52 C44 52 32 44 24 40 C16 36 8 36 8 36 Z"
+            d="M10 44 C10 44 46 44 46 44 C46 44 46 54 34 54 C24 54 14 44 10 44 Z"
             fill="#FFFDF8"
             opacity="0.9"
           />
-          {/* Hat body - red main part with gradient for 3D effect */}
+          {/* Hat body - red conical shape, partially covers the logo */}
           <path
-            d="M20 30 C20 30 36 10 46 10 C56 10 56 30 56 30 C56 30 44 44 34 44 C24 44 14 30 20 30 Z"
+            d="M14 30 C14 30 44 10 54 10 C64 10 64 30 54 30 C54 30 44 44 34 44 C24 44 14 30 14 30 Z"
             fill="#C91832"
             opacity="0.95"
           />
-          {/* Hat shadow - subtle shadow beneath the hat */}
+          {/* Hat shadow - subtle shadow beneath the hat, extends under the logo */}
           <path
-            d="M20 30 C36 10 46 10 56 30 C56 32 56 34 46 34 C36 34 28 32 20 30 Z"
+            d="M14 30 C34 10 46 10 56 30 C56 34 46 34 34 34 Z"
             fill="rgba(0, 0, 0, 0.15)"
             opacity="0.6"
           />
-          {/* White fur band at the base of the hat - fluffy white line */}
+          {/* White fur band at the base of the hat - fluffy white line, on top of logo */}
           <path
-            d="M14 45 C14 45 40 45 40 45 C40 45 44 43 34 41 C24 39 14 45 14 45 Z"
+            d="M12 45 C12 45 44 45 44 45 C44 45 46 43 36 41 C28 45 12 45 12 45 Z"
             fill="#FFFDF8"
             opacity="0.8"
           />

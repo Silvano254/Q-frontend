@@ -205,6 +205,7 @@ export default function ProductsModule({
                   type="number"
                   required
                   min="0"
+                  data-privacy-sensitive
                   value={unitPrice}
                   onChange={(e) => setUnitPrice(e.target.value)}
                   placeholder="e.g. 35000"
@@ -335,7 +336,7 @@ export default function ProductsModule({
                         </span>
                       </td>
                       <td className="py-4 font-medium text-gray-500 capitalize">per {p.unitType}</td>
-                      <td className="py-4 font-bold text-gray-900 text-right">{currency} {p.unitPrice.toLocaleString()}</td>
+                      <td data-privacy-sensitive className="py-4 font-bold text-gray-900 text-right">{currency} {p.unitPrice.toLocaleString()}</td>
                       <td className="py-4 text-center font-semibold text-gray-500">{p.taxRate}%</td>
                       <td className="py-4 text-center">
                         <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${

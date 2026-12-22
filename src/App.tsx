@@ -87,6 +87,7 @@ export default function App() {
 
   // Master Data States
   const [activeTab, setActiveTab] = useState<string>(() => tabFromLocation());
+  const [privacyShutterOn, setPrivacyShutterOn] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [clients, setClients] = useState<Client[]>([]);
   const [products, setProducts] = useState<ProductService[]>([]);
@@ -1502,7 +1503,7 @@ export default function App() {
 
   // Live Application Workspace Layout
   return (
-    <div className="flex h-screen bg-[#F8F9FA] overflow-hidden font-sans">
+    <div className="flex h-screen bg-[#F8F9FA] overflow-hidden font-sans" data-privacy-shutter={privacyShutterOn ? "on" : "off"}>
       {/* Sidebar Navigation Panel */}
       <Sidebar 
         activeTab={activeTab} 
@@ -1527,6 +1528,8 @@ export default function App() {
           onDismissNotification={handleDismissNotification}
           onToggleMobileMenu={() => setIsMobileMenuOpen(prev => !prev)}
           onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
+          privacyShutterOn={privacyShutterOn}
+          onTogglePrivacyShutter={() => setPrivacyShutterOn(prev => !prev)}
         />
 
         {/* Dynamic Workspace Area */}

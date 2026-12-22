@@ -1723,6 +1723,7 @@ export default function QuotesModule({
                       type="number"
                       min="0"
                       placeholder="e.g. 15000"
+                      data-privacy-sensitive
                       value={transportCost}
                       onChange={(e) => setTransportCost(e.target.value === "" ? "" : Number(e.target.value))}
                       className="w-full px-3 py-1.5 border border-amber-300 bg-white rounded-lg text-xs font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/30"
@@ -1768,6 +1769,7 @@ export default function QuotesModule({
                   <input
                     id="quoteDepositAmount"
                     type="number"
+                    data-privacy-sensitive
                     min="0.01"
                     max={getTotals().grandTotal}
                     step="0.01"
@@ -1844,6 +1846,7 @@ export default function QuotesModule({
                     <input
                       type="number"
                       value={item.unitPrice || 0}
+                      data-privacy-sensitive
                       onChange={(e) => handleItemChange(idx, "unitPrice", Number(e.target.value))}
                       className="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-xs text-right"
                     />
@@ -1879,7 +1882,7 @@ export default function QuotesModule({
                   <div className="lg:col-span-1 flex items-center justify-between space-x-2 pb-1.5">
                     <div className="text-right flex-1 min-w-0">
                       <span className="text-[9px] text-gray-400 block font-semibold uppercase">Total</span>
-                      <span className="text-xs font-bold text-gray-700 truncate block">{(item.amount || 0).toLocaleString()}</span>
+                      <span data-privacy-sensitive className="text-xs font-bold text-gray-700 truncate block">{(item.amount || 0).toLocaleString()}</span>
                     </div>
                     {items.length > 1 && (
                       <button
@@ -1947,11 +1950,11 @@ export default function QuotesModule({
               <div className="space-y-2 text-sm divide-y divide-gray-200/50">
                 <div className="flex justify-between py-2">
                   <span className="text-gray-500">Subtotal (excl. VAT & Discounts)</span>
-                  <span className="font-semibold text-gray-800">{currency} {getTotals().subtotal.toLocaleString()}</span>
+                  <span data-privacy-sensitive className="font-semibold text-gray-800">{currency} {getTotals().subtotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="text-gray-500">Discount Amount Deducted</span>
-                  <span className="font-semibold text-emerald-600">({currency} {getTotals().discountTotal.toLocaleString()})</span>
+                  <span data-privacy-sensitive className="font-semibold text-emerald-600">({currency} {getTotals().discountTotal.toLocaleString()})</span>
                 </div>
                 {includeTransport && (Number(transportCost) || 0) > 0 && (
                   <div className="flex justify-between py-2 text-amber-700 font-semibold bg-amber-50/50 px-2 rounded-lg">
@@ -1959,28 +1962,28 @@ export default function QuotesModule({
                       <Truck className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>Transport & Logistics</span>
                     </span>
-                    <span>+{currency} {(Number(transportCost) || 0).toLocaleString()}</span>
+                    <span data-privacy-sensitive>+{currency} {(Number(transportCost) || 0).toLocaleString()}</span>
                   </div>
                 )}
                 {applyTax && (
                   <div className="flex justify-between py-2">
                     <span className="text-gray-500">Tax Payable (VAT 16%)</span>
-                    <span className="font-semibold text-gray-800">{currency} {getTotals().taxTotal.toLocaleString()}</span>
+                    <span data-privacy-sensitive className="font-semibold text-gray-800">{currency} {getTotals().taxTotal.toLocaleString()}</span>
                   </div>
                 )}
                 <div className="flex justify-between py-3 text-base font-bold text-gray-800 border-t-2 border-gray-300">
                   <span className="text-[#6B46C1]">GRAND TOTAL PAYABLE</span>
-                  <span className="text-lg text-gray-900">{currency} {getTotals().grandTotal.toLocaleString()}</span>
+                  <span data-privacy-sensitive className="text-lg text-gray-900">{currency} {getTotals().grandTotal.toLocaleString()}</span>
                 </div>
                 {includeDeposit && Number(depositAmount) > 0 && (
                   <>
                     <div className="flex justify-between py-2 text-xs text-gray-500">
                       <span>Deposit Paid</span>
-                      <span className="font-semibold text-gray-800">{currency} {Number(depositAmount).toLocaleString()}</span>
+                      <span data-privacy-sensitive className="font-semibold text-gray-800">{currency} {Number(depositAmount).toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between py-2 text-xs text-gray-500">
                       <span>Balance Due</span>
-                      <span className="font-semibold text-gray-800">{currency} {Math.max(0, getTotals().grandTotal - Number(depositAmount)).toLocaleString()}</span>
+                      <span data-privacy-sensitive className="font-semibold text-gray-800">{currency} {Math.max(0, getTotals().grandTotal - Number(depositAmount)).toLocaleString()}</span>
                     </div>
                   </>
                 )}
@@ -2123,10 +2126,10 @@ export default function QuotesModule({
                         <tr key={item.id} className="hover:bg-gray-50/50">
                           <td className="p-3 font-medium text-gray-800">{item.description}</td>
                           <td className="p-3 text-center font-bold text-gray-500">{item.quantity}</td>
-                          <td className="p-3 text-right font-medium">{item.unitPrice.toLocaleString()}</td>
+                          <td data-privacy-sensitive className="p-3 text-right font-medium">{item.unitPrice.toLocaleString()}</td>
                           <td className="p-3 text-center text-emerald-600 font-bold">{item.discount}%</td>
                           {selectedQuote.taxTotal > 0 && <td className="p-3 text-center text-gray-500">{item.tax}%</td>}
-                          <td className="p-3 text-right font-bold text-gray-800">{item.amount.toLocaleString()}</td>
+                          <td data-privacy-sensitive className="p-3 text-right font-bold text-gray-800">{item.amount.toLocaleString()}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -2160,31 +2163,31 @@ export default function QuotesModule({
                 <div className="space-y-2 text-xs divide-y divide-gray-800">
                   <div className="flex justify-between py-1.5">
                     <span className="text-gray-400">Subtotal</span>
-                    <span className="font-semibold text-gray-200">{currency} {(Number(selectedQuote.subtotal) || 0).toLocaleString()}</span>
+                    <span data-privacy-sensitive className="font-semibold text-gray-200">{currency} {(Number(selectedQuote.subtotal) || 0).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between py-1.5">
                     <span className="text-gray-400">Discount Amount</span>
-                    <span className="font-semibold text-emerald-400">({currency} {(Number(selectedQuote.discountTotal) || 0).toLocaleString()})</span>
+                    <span data-privacy-sensitive className="font-semibold text-emerald-400">({currency} {(Number(selectedQuote.discountTotal) || 0).toLocaleString()})</span>
                   </div>
                   {selectedQuote.taxTotal > 0 && (
                     <div className="flex justify-between py-1.5">
                       <span className="text-gray-400">Tax (VAT 16%)</span>
-                      <span className="font-semibold text-gray-200">{currency} {(Number(selectedQuote.taxTotal) || 0).toLocaleString()}</span>
+                      <span data-privacy-sensitive className="font-semibold text-gray-200">{currency} {(Number(selectedQuote.taxTotal) || 0).toLocaleString()}</span>
                     </div>
                   )}
                   <div className="flex justify-between py-3 text-sm font-bold border-t border-gray-800">
                     <span className="text-[#D4AF37]">GRAND TOTAL</span>
-                    <span className="text-base text-white">{currency} {(Number(selectedQuote.grandTotal) || 0).toLocaleString()}</span>
+                    <span data-privacy-sensitive className="text-base text-white">{currency} {(Number(selectedQuote.grandTotal) || 0).toLocaleString()}</span>
                   </div>
                   {selectedQuote.depositRequired && Number(selectedQuote.depositAmount) > 0 && (
                     <>
                       <div className="flex justify-between py-1.5 text-xs text-gray-400">
                         <span>Deposit Paid</span>
-                        <span className="font-semibold text-gray-200">{currency} {Number(selectedQuote.depositAmount).toLocaleString()}</span>
+                        <span data-privacy-sensitive className="font-semibold text-gray-200">{currency} {Number(selectedQuote.depositAmount).toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between py-1.5 text-xs text-gray-400">
                         <span>Balance Due</span>
-                        <span className="font-semibold text-gray-200">{currency} {Math.max(0, Number(selectedQuote.grandTotal) - Number(selectedQuote.depositAmount)).toLocaleString()}</span>
+                        <span data-privacy-sensitive className="font-semibold text-gray-200">{currency} {Math.max(0, Number(selectedQuote.grandTotal) - Number(selectedQuote.depositAmount)).toLocaleString()}</span>
                       </div>
                     </>
                   )}
@@ -2414,7 +2417,7 @@ export default function QuotesModule({
                       </td>
                       <td className="p-4 text-gray-500">{quote.quoteDate}</td>
                       <td className="p-4 text-gray-500">{quote.expiryDate}</td>
-                      <td className="p-4 font-bold text-gray-900">{currency} {quote.grandTotal.toLocaleString()}</td>
+                      <td data-privacy-sensitive className="p-4 font-bold text-gray-900">{currency} {quote.grandTotal.toLocaleString()}</td>
                       <td className="p-4">
                         {(() => {
                           const quoteStatus = getQuoteDisplayStatus(quote);

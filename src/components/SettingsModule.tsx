@@ -254,6 +254,7 @@ export default function SettingsModule({
                 <input
                   type="text"
                   required
+                  data-privacy-sensitive
                   value={taxNumber}
                   onChange={(e) => setTaxNumber(e.target.value)}
                   className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-xs font-mono"
@@ -284,6 +285,7 @@ export default function SettingsModule({
                 <input
                   type="text"
                   required
+                  data-privacy-sensitive
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-xs"
@@ -314,6 +316,7 @@ export default function SettingsModule({
                   <span>Official Bank Account / Payment Instructions (Appears on PDFs)</span>
                 </label>
                 <textarea
+                  data-privacy-sensitive
                   value={bankDetails}
                   onChange={(e) => setBankDetails(e.target.value)}
                   rows={3}
@@ -436,7 +439,7 @@ export default function SettingsModule({
                     </button>
                   ) : (
                     <>
-                      <input type="tel" value={accountPhone} onChange={(e) => { setAccountPhone(e.target.value); setPhoneOtpSent(false); setPhoneOtp(""); }} placeholder="+2547XXXXXXXX" className="w-full px-3 py-2 border border-blue-200 rounded-lg text-xs font-mono" />
+                      <input data-privacy-sensitive type="tel" value={accountPhone} onChange={(e) => { setAccountPhone(e.target.value); setPhoneOtpSent(false); setPhoneOtp(""); }} placeholder="+2547XXXXXXXX" className="w-full px-3 py-2 border border-blue-200 rounded-lg text-xs font-mono" />
                       {!phoneOtpSent ? (
                         <button type="button" onClick={handleRequestPhoneOtp} disabled={isRequestingPhoneOtp || !accountPhone.trim()} className="w-full py-2 bg-blue-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold flex items-center justify-center space-x-2">
                           <Send className="w-3.5 h-3.5" />
@@ -445,7 +448,7 @@ export default function SettingsModule({
                       ) : (
                         <>
                           <div className="flex space-x-2">
-                            <input inputMode="numeric" maxLength={6} value={phoneOtp} onChange={(e) => setPhoneOtp(e.target.value.replace(/\D/g, ""))} placeholder="6-digit code" className="min-w-0 flex-1 px-3 py-2 border border-blue-200 rounded-lg text-xs font-mono" />
+                            <input data-privacy-sensitive inputMode="numeric" maxLength={6} value={phoneOtp} onChange={(e) => setPhoneOtp(e.target.value.replace(/\D/g, ""))} placeholder="6-digit code" className="min-w-0 flex-1 px-3 py-2 border border-blue-200 rounded-lg text-xs font-mono" />
                             <button type="button" onClick={handleVerifyPhone} disabled={isRequestingPhoneOtp || phoneOtp.length !== 6} className="px-3 py-2 bg-blue-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold">Verify</button>
                           </div>
                           <div className="flex items-center justify-between text-[10px] text-blue-800">
@@ -461,7 +464,7 @@ export default function SettingsModule({
 
               {currentUser?.phoneVerified && (
                 <div className="flex items-center justify-between rounded-xl bg-emerald-50 border border-emerald-100 px-3 py-2">
-                  <span className="text-[10px] text-emerald-800 flex items-center space-x-1.5"><CheckCircle2 className="w-3.5 h-3.5" /><span>SMS verified: {currentUser.phone}</span></span>
+                  <span className="text-[10px] text-emerald-800 flex items-center space-x-1.5"><CheckCircle2 className="w-3.5 h-3.5" /><span>SMS verified: <span data-privacy-sensitive>{currentUser.phone}</span></span></span>
                   <button type="button" onClick={() => { setPhoneOtp(""); setShowPhoneEnrollment(true); }} className="text-[10px] font-bold text-emerald-800 underline">Change phone</button>
                 </div>
               )}

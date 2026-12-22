@@ -244,7 +244,7 @@ export default function ReportsAnalyticsModule({
               </div>
               <div>
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Total Billed Volume</span>
-                <span className="text-lg font-bold text-gray-800 block mt-1">{currency} {totalInvoicedSum.toLocaleString()}</span>
+                <span data-privacy-sensitive className="text-lg font-bold text-gray-800 block mt-1">{currency} {totalInvoicedSum.toLocaleString()}</span>
                 <span className="text-[10px] text-gray-400 mt-0.5 block font-semibold">{quotes.length} proposal drafts</span>
               </div>
             </div>
@@ -256,9 +256,9 @@ export default function ReportsAnalyticsModule({
               </div>
               <div>
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Audited Liquid Cash Received</span>
-                <span className="text-lg font-bold text-emerald-600 block mt-1">{currency} {totalPaidSum.toLocaleString()}</span>
+                <span data-privacy-sensitive className="text-lg font-bold text-emerald-600 block mt-1">{currency} {totalPaidSum.toLocaleString()}</span>
                 <span className="text-[10px] text-gray-400 mt-0.5 block font-semibold">
-                  {Math.round((totalPaidSum / (totalInvoicedSum || 1)) * 100)}% recovery rate
+                  <span data-privacy-sensitive>{Math.round((totalPaidSum / (totalInvoicedSum || 1)) * 100)}%</span> recovery rate
                 </span>
               </div>
             </div>
@@ -270,14 +270,14 @@ export default function ReportsAnalyticsModule({
               </div>
               <div>
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Accounts Receivables Outstanding</span>
-                <span className="text-lg font-bold text-red-600 block mt-1">{currency} {totalOutstandingSum.toLocaleString()}</span>
+                <span data-privacy-sensitive className="text-lg font-bold text-red-600 block mt-1">{currency} {totalOutstandingSum.toLocaleString()}</span>
                 <span className="text-[10px] text-gray-400 mt-0.5 block font-semibold">Pending follow-ups</span>
               </div>
             </div>
           </div>
 
           {/* Recharts Row 1 */}
-          <div className="glass-card p-6 space-y-4">
+          <div data-privacy-sensitive className="glass-card p-6 space-y-4">
             <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block">Annual Financial Performance Timeline</span>
             <div className="h-80 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -306,7 +306,7 @@ export default function ReportsAnalyticsModule({
 
           {/* Recharts Row 2 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="glass-card p-6 space-y-4">
+            <div data-privacy-sensitive className="glass-card p-6 space-y-4">
               <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block">Top 5 Accounts Receivable (Debtors Ledger)</span>
               {clientARData.length === 0 ? (
                 <div className="h-60 flex items-center justify-center text-gray-400 text-xs">
@@ -327,7 +327,7 @@ export default function ReportsAnalyticsModule({
               )}
             </div>
 
-            <div className="glass-card p-6 space-y-4">
+            <div data-privacy-sensitive className="glass-card p-6 space-y-4">
               <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block">Service Category Performance Breakdown</span>
               {chartCategoryData.length === 0 ? (
                 <div className="h-60 flex items-center justify-center text-gray-400 text-xs">
@@ -362,7 +362,7 @@ export default function ReportsAnalyticsModule({
                           <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: entry.color }} />
                           <span className="text-gray-600 truncate font-semibold">{entry.name}</span>
                         </div>
-                        <span className="font-bold text-gray-800">{currency} {entry.value.toLocaleString()}</span>
+                        <span data-privacy-sensitive className="font-bold text-gray-800">{currency} {entry.value.toLocaleString()}</span>
                       </div>
                     ))}
                   </div>

@@ -469,10 +469,10 @@ Provide 3 key business insights and 2 actionable recommendations for increasing 
                 <DollarSign className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span className="truncate">Liquid Cash & Collections</span>
               </span>
-              <span className="text-[10px] bg-emerald-100 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">{collectionRate}% collected</span>
+              <span data-privacy-sensitive className="text-[10px] bg-emerald-100 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">{collectionRate}% collected</span>
             </div>
             <p className="text-gray-700 leading-relaxed break-normal">
-              <strong className="whitespace-nowrap">{formatCur(stats.totalPaid)}</strong> settled liquid revenue, with <strong className="whitespace-nowrap">{formatCur(stats.totalOutstanding)}</strong> in active receivables.
+              <strong data-privacy-sensitive className="whitespace-nowrap">{formatCur(stats.totalPaid)}</strong> settled liquid revenue, with <strong data-privacy-sensitive className="whitespace-nowrap">{formatCur(stats.totalOutstanding)}</strong> in active receivables.
             </p>
           </div>
 
@@ -483,7 +483,7 @@ Provide 3 key business insights and 2 actionable recommendations for increasing 
                 <FileText className="w-4 h-4 text-[#80237E] shrink-0" />
                 <span className="truncate">Proposals Pipeline</span>
               </span>
-              <span className="text-[10px] bg-purple-100 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">{stats.conversionRate.toFixed(0)}% conversion</span>
+              <span data-privacy-sensitive className="text-[10px] bg-purple-100 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">{stats.conversionRate.toFixed(0)}% conversion</span>
             </div>
             <p className="text-gray-700 leading-relaxed break-normal">
               <strong className="whitespace-nowrap">{openQuotes.length}</strong> active quote proposals awaiting customer booking confirmation.
@@ -560,9 +560,9 @@ Provide 3 key business insights and 2 actionable recommendations for increasing 
                 </div>
 
                 <div className="mt-3 sm:mt-4 flex flex-wrap sm:flex-nowrap items-baseline justify-between gap-1.5">
-                  <h4 className="text-xl sm:text-2xl font-bold text-gray-800 tracking-tight whitespace-nowrap">{card.value}</h4>
+                  <h4 data-privacy-sensitive className="text-xl sm:text-2xl font-bold text-gray-800 tracking-tight whitespace-nowrap">{card.value}</h4>
                   {card.momValue && (
-                    <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0 ${card.momIsPositive ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-amber-50 text-amber-600 border border-amber-100'}`}>
+                    <span data-privacy-sensitive className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shrink-0 ${card.momIsPositive ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-amber-50 text-amber-600 border border-amber-100'}`}>
                       {card.momValue}
                     </span>
                   )}
@@ -613,7 +613,7 @@ Provide 3 key business insights and 2 actionable recommendations for increasing 
         </div>
 
         {aiReport && (
-          <div className="mt-4 sm:mt-5 p-4 sm:p-5 bg-white rounded-2xl border border-purple-100 shadow-inner prose prose-purple prose-sm max-w-none text-gray-700 whitespace-pre-line leading-relaxed text-xs sm:text-sm">
+          <div data-privacy-sensitive className="mt-4 sm:mt-5 p-4 sm:p-5 bg-white rounded-2xl border border-purple-100 shadow-inner prose prose-purple prose-sm max-w-none text-gray-700 whitespace-pre-line leading-relaxed text-xs sm:text-sm">
             <div className="font-bold text-[11px] sm:text-xs text-[#6B46C1] uppercase tracking-widest mb-2 sm:mb-3 flex items-center space-x-1.5">
               <span>● CURRENT REPORT GENERATED</span>
             </div>
@@ -668,7 +668,7 @@ Provide 3 key business insights and 2 actionable recommendations for increasing 
                       <p className="text-xs font-medium text-gray-700 max-w-[140px] sm:max-w-none truncate">{quote.clientName}</p>
                     </td>
                     <td className="py-3.5 text-xs text-gray-500 whitespace-nowrap">{quote.quoteDate}</td>
-                    <td className="py-3.5 text-xs font-bold text-gray-800 whitespace-nowrap">{formatCur(quote.grandTotal)}</td>
+                    <td data-privacy-sensitive className="py-3.5 text-xs font-bold text-gray-800 whitespace-nowrap">{formatCur(quote.grandTotal)}</td>
                     <td className="py-3.5 text-right whitespace-nowrap">
                       <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider whitespace-nowrap ${
                         quote.status === "converted" ? "bg-green-50 text-green-600" :
@@ -730,7 +730,7 @@ Provide 3 key business insights and 2 actionable recommendations for increasing 
                       <p className="text-xs font-medium text-gray-700 max-w-[140px] sm:max-w-none truncate">{inv.clientName}</p>
                     </td>
                     <td className="py-3.5 text-xs text-gray-500 whitespace-nowrap">{inv.dueDate}</td>
-                    <td className="py-3.5 text-xs font-bold text-gray-800 whitespace-nowrap">{formatCur(inv.grandTotal)}</td>
+                    <td data-privacy-sensitive className="py-3.5 text-xs font-bold text-gray-800 whitespace-nowrap">{formatCur(inv.grandTotal)}</td>
                     <td className="py-3.5 text-right whitespace-nowrap">
                       <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider whitespace-nowrap ${
                         inv.status === "paid" ? "bg-green-100 text-green-700" :

@@ -120,7 +120,7 @@ export default function PaymentsModule({
         <div className="glass-card p-5 border-l-4 border-l-emerald-500 flex items-center justify-between">
           <div>
             <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block">Total Audited Receipts</span>
-            <span className="text-xl font-bold text-emerald-900 block mt-1">{currency} {totalReceived.toLocaleString()}</span>
+            <span data-privacy-sensitive className="text-xl font-bold text-emerald-900 block mt-1">{currency} {totalReceived.toLocaleString()}</span>
           </div>
           <div className="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-700">
             <DollarSign className="w-5 h-5" />
@@ -131,7 +131,7 @@ export default function PaymentsModule({
         <div className="glass-card p-5 border-l-4 border-l-blue-500 flex items-center justify-between">
           <div>
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Bank Transfers Wire</span>
-            <span className="text-lg font-bold text-gray-800 block mt-1">{currency} {totalBank.toLocaleString()}</span>
+            <span data-privacy-sensitive className="text-lg font-bold text-gray-800 block mt-1">{currency} {totalBank.toLocaleString()}</span>
           </div>
           <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 font-bold text-xs uppercase">
             Bank
@@ -142,7 +142,7 @@ export default function PaymentsModule({
         <div className="glass-card p-5 border-l-4 border-l-purple-500 flex items-center justify-between">
           <div>
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">M-Pesa / Mobile</span>
-            <span className="text-lg font-bold text-gray-800 block mt-1">{currency} {totalMobile.toLocaleString()}</span>
+            <span data-privacy-sensitive className="text-lg font-bold text-gray-800 block mt-1">{currency} {totalMobile.toLocaleString()}</span>
           </div>
           <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 font-bold text-xs uppercase">
             Mobile
@@ -153,7 +153,7 @@ export default function PaymentsModule({
         <div className="glass-card p-5 border-l-4 border-l-amber-500 flex items-center justify-between">
           <div>
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Direct Cash Settlements</span>
-            <span className="text-lg font-bold text-gray-800 block mt-1">{currency} {totalCash.toLocaleString()}</span>
+            <span data-privacy-sensitive className="text-lg font-bold text-gray-800 block mt-1">{currency} {totalCash.toLocaleString()}</span>
           </div>
           <div className="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600 font-bold text-xs uppercase">
             Cash
@@ -235,7 +235,7 @@ export default function PaymentsModule({
                       </td>
                       <td className="p-4 font-mono font-bold text-gray-600 text-[11px]">{p.referenceNumber || "N/A"}</td>
                       <td className="p-4 text-gray-500 truncate max-w-xs">{p.notes || "-"}</td>
-                      <td className="p-4 text-right font-bold text-emerald-600">+{currency} {(Number(p.amountPaid) || 0).toLocaleString()}</td>
+                      <td data-privacy-sensitive className="p-4 text-right font-bold text-emerald-600">+{currency} {(Number(p.amountPaid) || 0).toLocaleString()}</td>
                       <td className="p-4 text-right">
                         {correlatedInvoice ? (
                           <button

@@ -1852,6 +1852,7 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                       type="number"
                       min="0"
                       placeholder="e.g. 15000"
+                      data-privacy-sensitive
                       value={transportCost}
                       onChange={(e) => setTransportCost(e.target.value === "" ? "" : Number(e.target.value))}
                       className="w-full px-3 py-1.5 border border-amber-300 bg-white rounded-lg text-xs font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/30"
@@ -1897,6 +1898,7 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                   <input
                     id="invoiceDepositAmount"
                     type="number"
+                    data-privacy-sensitive
                     min="0.01"
                     max={getTotals().grandTotal}
                     step="0.01"
@@ -1973,6 +1975,7 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                     <input
                       type="number"
                       value={item.unitPrice || 0}
+                      data-privacy-sensitive
                       onChange={(e) => handleItemChange(idx, "unitPrice", Number(e.target.value))}
                       className="w-full px-2 py-1.5 border border-gray-200 rounded-lg text-xs text-right"
                     />
@@ -2008,7 +2011,7 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                   <div className="lg:col-span-1 flex items-center justify-between space-x-2 pb-1.5">
                     <div className="text-right flex-1 min-w-0">
                       <span className="text-[9px] text-gray-400 block font-semibold uppercase">Total</span>
-                      <span className="text-xs font-bold text-gray-700 truncate block">{(item.amount || 0).toLocaleString()}</span>
+                      <span data-privacy-sensitive className="text-xs font-bold text-gray-700 truncate block">{(item.amount || 0).toLocaleString()}</span>
                     </div>
                     {items.length > 1 && (
                       <button
@@ -2058,11 +2061,11 @@ const generatePDFCorporate = async (invoice: Invoice) => {
               <div className="space-y-2 text-sm divide-y divide-gray-200/50">
                 <div className="flex justify-between py-2">
                   <span className="text-gray-500">Subtotal (excl. VAT & Discounts)</span>
-                  <span className="font-semibold text-gray-800">{currency} {getTotals().subtotal.toLocaleString()}</span>
+                      <span data-privacy-sensitive className="font-semibold text-gray-800">{currency} {getTotals().subtotal.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between py-2">
                   <span className="text-gray-500">Discount Amount Deducted</span>
-                  <span className="font-semibold text-emerald-600">({currency} {getTotals().discountTotal.toLocaleString()})</span>
+                      <span data-privacy-sensitive className="font-semibold text-emerald-600">({currency} {getTotals().discountTotal.toLocaleString()})</span>
                 </div>
                 {includeTransport && (Number(transportCost) || 0) > 0 && (
                   <div className="flex justify-between py-2 text-amber-700 font-semibold bg-amber-50/50 px-2 rounded-lg">
@@ -2070,23 +2073,23 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                       <Truck className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>Transport & Logistics</span>
                     </span>
-                    <span>+{currency} {(Number(transportCost) || 0).toLocaleString()}</span>
+                    <span data-privacy-sensitive>+{currency} {(Number(transportCost) || 0).toLocaleString()}</span>
                   </div>
                 )}
                 {applyTax && (
                   <div className="flex justify-between py-2">
                     <span className="text-gray-500">VAT Payable (16%)</span>
-                    <span className="font-semibold text-gray-800">{currency} {getTotals().taxTotal.toLocaleString()}</span>
+                      <span data-privacy-sensitive className="font-semibold text-gray-800">{currency} {getTotals().taxTotal.toLocaleString()}</span>
                   </div>
                 )}
                 <div className="flex justify-between py-3 text-base font-bold text-gray-800 border-t-2 border-gray-300">
                   <span className="text-[#6B46C1]">TOTAL BALANCE DUE</span>
-                  <span className="text-lg text-gray-900">{currency} {getTotals().grandTotal.toLocaleString()}</span>
+                    <span data-privacy-sensitive className="text-lg text-gray-900">{currency} {getTotals().grandTotal.toLocaleString()}</span>
                 </div>
                 {includeDeposit && Number(depositAmount) > 0 && (
                   <div className="flex justify-between py-2 px-2 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">
                     <span>Deposit due upfront (part of total)</span>
-                    <span>{currency} {Number(depositAmount).toLocaleString()}</span>
+                    <span data-privacy-sensitive>{currency} {Number(depositAmount).toLocaleString()}</span>
                   </div>
                 )}
               </div>
@@ -2226,10 +2229,10 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                         <tr key={item.id} className="hover:bg-gray-50/50">
                           <td className="p-3 font-medium text-gray-800">{item.description}</td>
                           <td className="p-3 text-center font-bold text-gray-500">{item.quantity}</td>
-                          <td className="p-3 text-right font-medium">{(Number(item.unitPrice) || 0).toLocaleString()}</td>
+                          <td data-privacy-sensitive className="p-3 text-right font-medium">{(Number(item.unitPrice) || 0).toLocaleString()}</td>
                           <td className="p-3 text-center text-emerald-600 font-bold">{item.discount || 0}%</td>
                           {selectedInvoice.taxTotal > 0 && <td className="p-3 text-center text-gray-500">{item.tax || 0}%</td>}
-                          <td className="p-3 text-right font-bold text-gray-800">{(Number(item.amount) || 0).toLocaleString()}</td>
+                          <td data-privacy-sensitive className="p-3 text-right font-bold text-gray-800">{(Number(item.amount) || 0).toLocaleString()}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -2276,7 +2279,7 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                             <td className="py-2.5 capitalize">{(p.paymentMethod || "other").replace(/_/g, " ")}</td>
                             <td className="py-2.5 font-mono text-[10px] text-[#6B46C1]">{p.referenceNumber || "N/A"}</td>
                             <td className="py-2.5 text-gray-500 truncate max-w-[150px]">{p.notes || "-"}</td>
-                            <td className="py-2.5 text-right font-bold text-emerald-600">+{currency} {(Number(p.amountPaid) || 0).toLocaleString()}</td>
+                            <td data-privacy-sensitive className="py-2.5 text-right font-bold text-emerald-600">+{currency} {(Number(p.amountPaid) || 0).toLocaleString()}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -2320,30 +2323,30 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                 <div className="space-y-2 text-xs divide-y divide-gray-800">
                   <div className="flex justify-between py-1.5">
                     <span className="text-gray-400">Invoiced Subtotal</span>
-                    <span className="font-semibold text-gray-200">{currency} {(Number(selectedInvoice.subtotal) || 0).toLocaleString()}</span>
+                    <span data-privacy-sensitive className="font-semibold text-gray-200">{currency} {(Number(selectedInvoice.subtotal) || 0).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between py-1.5">
                     <span className="text-gray-400">Total Discount</span>
-                    <span className="font-semibold text-emerald-400">({currency} {(Number(selectedInvoice.discountTotal) || 0).toLocaleString()})</span>
+                    <span data-privacy-sensitive className="font-semibold text-emerald-400">({currency} {(Number(selectedInvoice.discountTotal) || 0).toLocaleString()})</span>
                   </div>
                   {selectedInvoice.taxTotal > 0 && (
                     <div className="flex justify-between py-1.5">
                       <span className="text-gray-400">Tax Payable (VAT 16%)</span>
-                      <span className="font-semibold text-gray-200">{currency} {(Number(selectedInvoice.taxTotal) || 0).toLocaleString()}</span>
+                      <span data-privacy-sensitive className="font-semibold text-gray-200">{currency} {(Number(selectedInvoice.taxTotal) || 0).toLocaleString()}</span>
                     </div>
                   )}
                   <div className="flex justify-between py-2 border-t border-gray-800 text-emerald-400">
                     <span>Total Paid to Date</span>
-                    <span className="font-semibold">-{currency} {((Number(selectedInvoice.grandTotal) || 0) - (Number(selectedInvoice.balanceRemaining) || 0)).toLocaleString()}</span>
+                    <span data-privacy-sensitive className="font-semibold">-{currency} {((Number(selectedInvoice.grandTotal) || 0) - (Number(selectedInvoice.balanceRemaining) || 0)).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between py-3 text-sm font-bold border-t border-gray-800">
                     <span className="text-[#D4AF37]">BALANCE DUE:</span>
-                    <span className="text-base text-white">{currency} {(Number(selectedInvoice.balanceRemaining ?? selectedInvoice.grandTotal) || 0).toLocaleString()}</span>
+                    <span data-privacy-sensitive className="text-base text-white">{currency} {(Number(selectedInvoice.balanceRemaining ?? selectedInvoice.grandTotal) || 0).toLocaleString()}</span>
                   </div>
                   {selectedInvoice.depositRequired && Number(selectedInvoice.depositAmount) > 0 && (
                     <div className="flex justify-between py-2 text-emerald-300 font-semibold">
                       <span>Deposit due upfront (part of total)</span>
-                      <span>{currency} {Number(selectedInvoice.depositAmount).toLocaleString()}</span>
+                      <span data-privacy-sensitive>{currency} {Number(selectedInvoice.depositAmount).toLocaleString()}</span>
                     </div>
                   )}
                 </div>
@@ -2549,9 +2552,9 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                       <td className="p-4 font-semibold text-gray-800">{inv.clientName || 'Unknown'}</td>
                       <td className="p-4 text-gray-500">{inv.issueDate || '-'}</td>
                       <td className="p-4 text-gray-500">{inv.dueDate || '-'}</td>
-                      <td className="p-4 font-bold text-gray-900 text-right">{currency} {(Number(inv.grandTotal) || 0).toLocaleString()}</td>
+                      <td data-privacy-sensitive className="p-4 font-bold text-gray-900 text-right">{currency} {(Number(inv.grandTotal) || 0).toLocaleString()}</td>
                       <td className="p-4 text-right">
-                        <span className={`font-semibold ${(Number(inv.balanceRemaining) || 0) > 0 ? "text-amber-600" : "text-green-600"}`}>
+                        <span data-privacy-sensitive className={`font-semibold ${(Number(inv.balanceRemaining) || 0) > 0 ? "text-amber-600" : "text-green-600"}`}>
                           {currency} {(Number(inv.balanceRemaining) || 0).toLocaleString()}
                         </span>
                       </td>
@@ -2943,19 +2946,19 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                   <div className="bg-white dark:bg-gray-800 p-2 rounded-xl border border-emerald-50 dark:border-gray-700">
                     <span className="text-[9px] font-bold text-gray-400 uppercase block">Grand Total</span>
                     <span className="text-xs font-bold text-gray-800 dark:text-gray-200">
-                      {currency} {(selectedInvoice.grandTotal || 0).toLocaleString()}
+                      <span data-privacy-sensitive>{currency} {(selectedInvoice.grandTotal || 0).toLocaleString()}</span>
                     </span>
                   </div>
                   <div className="bg-white dark:bg-gray-800 p-2 rounded-xl border border-emerald-50 dark:border-gray-700">
                     <span className="text-[9px] font-bold text-gray-400 uppercase block">Paid So Far</span>
                     <span className="text-xs font-bold text-emerald-600">
-                      {currency} {((selectedInvoice.payments || []).reduce((s, p) => s + (Number(p.amountPaid) || 0), 0)).toLocaleString()}
+                      <span data-privacy-sensitive>{currency} {((selectedInvoice.payments || []).reduce((s, p) => s + (Number(p.amountPaid) || 0), 0)).toLocaleString()}</span>
                     </span>
                   </div>
                   <div className="bg-emerald-600 text-white p-2 rounded-xl shadow-sm">
                     <span className="text-[9px] font-bold text-emerald-100 uppercase block">Balance Due</span>
                     <span className="text-xs font-extrabold">
-                      {currency} {(selectedInvoice.balanceRemaining ?? selectedInvoice.grandTotal).toLocaleString()}
+                      <span data-privacy-sensitive>{currency} {(selectedInvoice.balanceRemaining ?? selectedInvoice.grandTotal).toLocaleString()}</span>
                     </span>
                   </div>
                 </div>
@@ -2973,7 +2976,7 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                         }}
                         className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-800 transition-colors"
                       >
-                        Invoice Deposit ({currency} {Number(selectedInvoice.depositAmount).toLocaleString()})
+                        Invoice Deposit (<span data-privacy-sensitive>{currency} {Number(selectedInvoice.depositAmount).toLocaleString()}</span>)
                       </button>
                     )}
                     <button
@@ -2981,7 +2984,7 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                       onClick={() => setPAmount((selectedInvoice.balanceRemaining ?? selectedInvoice.grandTotal).toString())}
                       className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 transition-colors"
                     >
-                      Full Balance ({currency} {(selectedInvoice.balanceRemaining ?? selectedInvoice.grandTotal).toLocaleString()})
+                      Full Balance (<span data-privacy-sensitive>{currency} {(selectedInvoice.balanceRemaining ?? selectedInvoice.grandTotal).toLocaleString()}</span>)
                     </button>
                     <button
                       type="button"
@@ -3017,6 +3020,7 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                       type="number"
                       required
                       min="1"
+                      data-privacy-sensitive
                       value={pAmount}
                       onChange={(e) => setPAmount(e.target.value)}
                       placeholder="e.g. 50000"

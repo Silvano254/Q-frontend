@@ -358,7 +358,7 @@ export default function ClientsModule({
                 </div>
                 <div className="flex items-center space-x-3">
                   <Phone className="w-4 h-4 text-gray-400" />
-                  <span>{selectedClient.phone || "No phone listed"}</span>
+                  <span data-privacy-sensitive>{selectedClient.phone || "No phone listed"}</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <MapPin className="w-4 h-4 text-gray-400" />
@@ -366,7 +366,7 @@ export default function ClientsModule({
                 </div>
                 <div className="flex items-center space-x-3">
                   <Award className="w-4 h-4 text-gray-400" />
-                  <span>PIN: {selectedClient.taxNumber || "Non-VAT registered"}</span>
+                  <span>PIN: <span data-privacy-sensitive>{selectedClient.taxNumber || "Non-VAT registered"}</span></span>
                 </div>
               </div>
 
@@ -374,7 +374,7 @@ export default function ClientsModule({
                 <span className="text-[10px] font-bold text-[#6B46C1] uppercase tracking-wider block">Financial Performance</span>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-gray-500">Manual Settled Revenue:</span>
-                  <span className="font-bold text-emerald-600">{currency} {selectedClient.revenue.toLocaleString()}</span>
+                  <span data-privacy-sensitive className="font-bold text-emerald-600">{currency} {selectedClient.revenue.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-gray-500">Invoices Count:</span>
@@ -416,7 +416,7 @@ export default function ClientsModule({
                             <td className="py-2.5">{q.quoteDate}</td>
                             <td className="py-2.5">{q.expiryDate}</td>
                             <td className="py-2.5 capitalize">{q.status}</td>
-                            <td className="py-2.5 text-right font-bold text-gray-800">{currency} {q.grandTotal.toLocaleString()}</td>
+                            <td data-privacy-sensitive className="py-2.5 text-right font-bold text-gray-800">{currency} {q.grandTotal.toLocaleString()}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -458,8 +458,8 @@ export default function ClientsModule({
                                 {(inv.status || 'draft').replace(/_/g, " ")}
                               </span>
                             </td>
-                            <td className="py-2.5 text-right font-medium text-amber-600">{currency} {(Number(inv.balanceRemaining) || 0).toLocaleString()}</td>
-                            <td className="py-2.5 text-right font-bold text-gray-800">{currency} {(Number(inv.grandTotal) || 0).toLocaleString()}</td>
+                            <td data-privacy-sensitive className="py-2.5 text-right font-medium text-amber-600">{currency} {(Number(inv.balanceRemaining) || 0).toLocaleString()}</td>
+                            <td data-privacy-sensitive className="py-2.5 text-right font-bold text-gray-800">{currency} {(Number(inv.grandTotal) || 0).toLocaleString()}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -491,7 +491,7 @@ export default function ClientsModule({
                             <td className="py-2.5">{p.paymentDate || '-'}</td>
                             <td className="py-2.5 capitalize">{(p.paymentMethod || "other").replace(/_/g, " ")}</td>
                             <td className="py-2.5 font-mono text-[10px] text-[#6B46C1]">{p.referenceNumber || "N/A"}</td>
-                            <td className="py-2.5 text-right font-bold text-emerald-600">+{currency} {(Number(p.amountPaid) || 0).toLocaleString()}</td>
+                            <td data-privacy-sensitive className="py-2.5 text-right font-bold text-emerald-600">+{currency} {(Number(p.amountPaid) || 0).toLocaleString()}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -553,9 +553,9 @@ export default function ClientsModule({
                       </td>
                       <td className="p-4 font-semibold text-gray-800">{client.company || "-"}</td>
                       <td className="p-4 text-gray-500">{client.email}</td>
-                      <td className="p-4 text-gray-500">{client.phone || "-"}</td>
+                      <td data-privacy-sensitive className="p-4 text-gray-500">{client.phone || "-"}</td>
                       <td className="p-4 text-right font-bold text-emerald-600">
-                        {currency} {client.revenue.toLocaleString()}
+                        <span data-privacy-sensitive>{currency} {client.revenue.toLocaleString()}</span>
                       </td>
                       <td className="p-4 text-center">
                         <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${

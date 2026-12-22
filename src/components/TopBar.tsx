@@ -12,7 +12,9 @@ import {
   Trash2, 
   X, 
   BellOff, 
-  ArrowRight 
+  ArrowRight,
+  Eye,
+  EyeOff
 } from "lucide-react";
 
 interface TopBarProps {
@@ -32,6 +34,8 @@ interface TopBarProps {
   onDismissNotification?: (id: string) => void;
   onToggleMobileMenu?: () => void;
   onOpenAiAssistant?: () => void;
+  privacyShutterOn: boolean;
+  onTogglePrivacyShutter: () => void;
 }
 
 export default function TopBar({ 
@@ -43,7 +47,9 @@ export default function TopBar({
   onClearNotifications,
   onDismissNotification,
   onToggleMobileMenu,
-  onOpenAiAssistant
+  onOpenAiAssistant,
+  privacyShutterOn,
+  onTogglePrivacyShutter
 }: TopBarProps) {
   const [showNotifications, setShowNotifications] = useState(false);
   const notificationRef = useRef<HTMLDivElement>(null);
@@ -116,6 +122,22 @@ export default function TopBar({
 
       {/* Right Side Tools */}
       <div className="flex items-center space-x-3 md:space-x-5">
+        <button
+          type="button"
+          onClick={onTogglePrivacyShutter}
+          aria-pressed={privacyShutterOn}
+          aria-label={privacyShutterOn ? "Show private numbers" : "Blur private numbers"}
+          title={privacyShutterOn ? "Show private numbers" : "Blur private numbers"}
+          className={`flex items-center justify-center space-x-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+            privacyShutterOn
+              ? "border-amber-300 bg-amber-50 text-amber-800"
+              : "border-gray-200 bg-white text-gray-600 hover:border-[#80237E]/30 hover:text-[#80237E]"
+          }`}
+        >
+          {privacyShutterOn ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          <span className="hidden sm:inline">{privacyShutterOn ? "Numbers hidden" : "Privacy shutter"}</span>
+        </button>
+
         {/* Ask Binti Button */}
         {onOpenAiAssistant && (
           <button

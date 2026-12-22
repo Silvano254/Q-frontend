@@ -115,6 +115,12 @@ html, body {
   min-height: 100vh;
 }
 
+[data-privacy-shutter="on"] [data-privacy-sensitive] {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 160ms ease;
+}
+
 /* Ensure images and inputs are fluid */
 img, svg, video, canvas, audio, iframe, embed, object {
   max-width: 100%;

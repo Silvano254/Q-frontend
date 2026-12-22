@@ -2964,6 +2964,18 @@ const generatePDFCorporate = async (invoice: Invoice) => {
                 <div>
                   <span className="text-[10px] font-bold text-gray-400 uppercase block mb-1.5">Quick Fill Amount:</span>
                   <div className="flex flex-wrap gap-1.5">
+                    {selectedInvoice.depositRequired && Number(selectedInvoice.depositAmount) > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPAmount(String(selectedInvoice.depositAmount));
+                          setPNotes("Invoice deposit");
+                        }}
+                        className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-800 transition-colors"
+                      >
+                        Invoice Deposit ({currency} {Number(selectedInvoice.depositAmount).toLocaleString()})
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setPAmount((selectedInvoice.balanceRemaining ?? selectedInvoice.grandTotal).toString())}

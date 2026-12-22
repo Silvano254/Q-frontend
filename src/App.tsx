@@ -820,15 +820,35 @@ export default function App() {
 
   // Record manual cash / transfer payment
   const handleRecordPayment = async (invoiceId: string, paymentPayload: Partial<PaymentRecord>) => {
-    const updated = await apiRequest<Invoice>(`/api/invoices/${invoiceId}/payments`, {
+    const updated = await apiRequest<Invoice & { lastPayment?: PaymentRecord }>(`/api/invoices/${invoiceId}/payments`, {
       method: 'POST',
       body: JSON.stringify(paymentPayload)
     });
+    if (updated?.id) {
+      setSelectedInvoice(prev => {
+        if (!prev || prev.id !== invoiceId) return prev;
+        const latestPayment = updated.lastPayment;
+        const payments = latestPayment
+          ? [...(prev.payments || []).filter(payment => payment.id !== latestPayment.id), latestPayment]
+          : (updated.payments || prev.payments || []);
+        const grandTotal = Number(updated.grandTotal ?? prev.grandTotal) || 0;
+        const totalPaid = payments.reduce((sum, payment) => sum + (Number(payment.amountPaid) || 0), 0);
+        const balanceRemaining = Math.max(0, grandTotal - totalPaid);
+        const status = balanceRemaining <= 0 && grandTotal > 0
+          ? 'paid'
+          : totalPaid > 0 ? 'partially_paid' : (updated.status || prev.status);
+        return { ...prev, ...updated, payments, grandTotal, balanceRemaining, status };
+      });
+    }
     setInvoices(prev => prev.map(inv => {
       if (inv.id !== invoiceId) return inv;
       if (updated && updated.id) {
         const grandTotal = Number(updated.grandTotal || 0);
-        const payments = updated.payments || [];
+        const latestPayment = updated.lastPayment;
+        const existingPayments = Array.isArray(updated.payments) ? updated.payments : (inv.payments || []);
+        const payments = latestPayment && !existingPayments.some(payment => payment.id === latestPayment.id)
+          ? [...existingPayments, latestPayment]
+          : existingPayments;
         const totalPaid = payments.reduce((sum, p) => sum + (Number(p.amountPaid) || 0), 0);
         const balanceRemaining = Math.max(0, grandTotal - totalPaid);
         let status = updated.status || 'pending';

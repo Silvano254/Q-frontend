@@ -30,27 +30,27 @@ export default function SeasonalLogo({ alt, className, imageClassName = "" }: Se
           viewBox="0 0 64 54"
           className="pointer-events-none absolute top-1/2 right-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
         >
-          {/* Hat brim - white fur trim, flat edge at bottom */}
+          {/* Hat brim - wide fur trim extending over logo edges */}
           <path
-            d="M12 44 L32 44 L32 46 L12 46 Z"
+            d="M8 44 L40 44 L40 48 L8 48 Z"
             fill="#FFFDF8"
             opacity="0.9"
           />
-          {/* Hat body - classic conical Santa hat shape, partially covers logo */}
+          {/* Hat body - realistic conical shape with fur lining, partially covers logo */}
           <path
-            d="M16 30 L32 10 L48 30 Z"
+            d="M12 30 C12 30 44 15 52 15 C60 15 60 30 52 30 C44 30 36 30 28 30 C20 30 12 30 12 30 Z"
             fill="#C91832"
             opacity="0.95"
           />
-          {/* Hat shadow - subtle shadow beneath the hat */}
+          {/* Hat shadow - under the logo area */}
           <path
-            d="M16 30 L48 10 L56 30 L38 30 Z"
+            d="M12 30 L44 15 L52 30 L36 30 Z"
             fill="rgba(0, 0, 0, 0.15)"
             opacity="0.6"
           />
           {/* White fur band at the base */}
           <path
-            d="M14 45 L30 45 L30 47 L14 47 Z"
+            d="M10 45 L34 45 L34 48 L10 48 Z"
             fill="#FFFDF8"
             opacity="0.8"
           />

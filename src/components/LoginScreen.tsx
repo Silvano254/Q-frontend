@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import SeasonalLogo from "./SeasonalLogo";
 import { 
   Shield, 
   User, 
@@ -68,9 +69,11 @@ export default function LoginScreen({
         <div>
           {/* 1. Large Logo / Brand Graphic at top center with generous whitespace */}
           <div className="text-center pt-4 mb-8">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-3xl bg-white p-3 border-2 border-[#D4AF37]/40 shadow-lg flex items-center justify-center mb-6 transition-transform hover:scale-105">
-              <img src="/logo.jpeg" alt="Binti Events" className="w-full h-full object-contain rounded-2xl" />
-            </div>
+            <SeasonalLogo
+              alt="Binti Events"
+              className="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-3xl bg-white p-3 border-2 border-[#D4AF37]/40 shadow-lg items-center justify-center mb-6 transition-transform hover:scale-105"
+              imageClassName="w-full h-full object-contain rounded-2xl"
+            />
             
             {/* 2. Welcoming headline */}
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-gray-900 leading-tight tracking-tight px-2">

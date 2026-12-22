@@ -1,4 +1,5 @@
 import React from "react";
+import SeasonalLogo from "./SeasonalLogo";
 import { 
   LayoutDashboard, 
   FileText, 
@@ -61,9 +62,11 @@ export default function Sidebar({
         {/* Brand Logo */}
         <div className="p-4 border-b border-gray-200 flex items-center justify-between bg-[#FAF9F5]">
           <div className="flex items-center space-x-3 min-w-0">
-            <div className="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-md overflow-hidden border border-gray-100 shrink-0">
-              <img src="/logo.jpeg" alt="Binti Tents & Events Logo" className="w-full h-full object-contain" />
-            </div>
+            <SeasonalLogo
+              alt="Binti Tents & Events Logo"
+              className="w-11 h-11 rounded-xl bg-white p-1 items-center justify-center shadow-md border border-gray-100 shrink-0"
+              imageClassName="w-full h-full object-contain"
+            />
             <div className="min-w-0">
               <h1 className="font-extrabold text-base leading-tight bg-gradient-to-r from-[#80237E] via-[#EC4899] to-[#EAB308] bg-clip-text text-transparent truncate">
                 Binti Events

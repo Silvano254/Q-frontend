@@ -27,49 +27,32 @@ export default function SeasonalLogo({ alt, className, imageClassName = "" }: Se
       {showSantaHat && (
         <svg
           aria-hidden="true"
-          viewBox="0 0 64 54"
-          className="pointer-events-none absolute top-1/2 right-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
+          viewBox="0 0 64 48"
+          className="pointer-events-none absolute left-1/2 top-[12%] z-20 h-auto w-3/5 max-w-12 -translate-x-1/2"
         >
-          {/* Hat brim - wide fur trim extending over logo edges */}
           <path
-            d="M8 44 L40 44 L40 48 L8 48 Z"
-            fill="#FFFDF8"
-            opacity="0.9"
-          />
-          {/* Hat body - realistic conical shape with fur lining, partially covers logo */}
-          <path
-            d="M12 30 C12 30 44 15 52 15 C60 15 60 30 52 30 C44 30 36 30 28 30 C20 30 12 30 12 30 Z"
+            d="M7 38C15 26 26 13 40 6c5-2 11 0 13 5 2 6-3 11-8 16-4 4-6 7-6 12H7Z"
             fill="#C91832"
-            opacity="0.95"
           />
-          {/* Hat shadow - under the logo area */}
           <path
-            d="M12 30 L44 15 L52 30 L36 30 Z"
-            fill="rgba(0, 0, 0, 0.15)"
-            opacity="0.6"
-          />
-          {/* White fur band at the base */}
-          <path
-            d="M10 45 L34 45 L34 48 L10 48 Z"
-            fill="#FFFDF8"
-            opacity="0.8"
-          />
-          {/* Metal buckle on the hat */}
-          <rect x="34" y="22" width="6" height="10" fill="#DE8C00" rx="1"/>
-          <rect x="34" y="22" width="6" height="10" stroke="#C91832" strokeWidth="1.5" rx="1"/>
-          <line x1="34" y1="22" x2="34" y2="32" stroke="#C91832" strokeWidth="1"/>
-          <line x1="40" y1="22" x2="40" y2="32" stroke="#C91832" strokeWidth="1"/>
-          {/* Decorative stitching/line on the hat brim */}
-          <path
-            d="M16 48 C20 48 C24 48 C28 48 C32 48"
-            stroke="#C91832"
-            strokeWidth="1.5"
+            d="M7 38C15 26 26 13 40 6c5-2 11 0 13 5 2 6-3 11-8 16-4 4-6 7-6 12"
             fill="none"
+            stroke="#A9152A"
+            strokeWidth="1.5"
             strokeLinecap="round"
           />
-          {/* Pom-pom at the tip of the hat */}
-          <circle cx="32" cy="5" r="4" fill="#FFFDF8" stroke="#C91832" strokeWidth="1.5"/>
-          <circle cx="32" cy="5" r="2" fill="#C91832"/>
+          <path
+            d="M7 35c6 0 13 1 20 1 7 0 12-1 16-1 4 0 6 2 6 5s-2 5-6 5c-5 0-10-1-16-1-7 0-14 1-20 1-4 0-6-2-6-5s2-5 6-5Z"
+            fill="#FFFDF8"
+          />
+          <path
+            d="M8 39c7 0 13 1 19 1 7 0 12-1 17-1"
+            fill="none"
+            stroke="#E8E2D8"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <circle cx="53" cy="10" r="5" fill="#FFFDF8" stroke="#E8E2D8" strokeWidth="1.5" />
         </svg>
       )}
     </span>

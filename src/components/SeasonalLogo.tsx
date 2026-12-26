@@ -1,15 +1,10 @@
 import { useEffect, useId, useState } from "react";
+import { isChristmasSeason } from "../utils/seasonal";
 
 interface SeasonalLogoProps {
   alt: string;
   className: string;
   imageClassName?: string;
-}
-
-function isChristmasSeason(date: Date) {
-  const month = date.getMonth();
-  const day = date.getDate();
-  return (month === 11 && day >= 1) || (month === 0 && day <= 6);
 }
 
 export default function SeasonalLogo({ alt, className, imageClassName = "" }: SeasonalLogoProps) {

@@ -18,17 +18,19 @@ export default function SeasonalMistletoe() {
       {pieces.map((piece) => (
         <span className={`seasonal-mistletoe-piece seasonal-mistletoe-piece--${piece}`} key={piece}>
           <svg viewBox="0 0 72 72" fill="none">
-            <path d="M34 58C38 45 42 31 48 13" stroke="#788C50" strokeWidth="2" strokeLinecap="round" />
-            <path d="M39 43C26 46 17 41 14 31c11-5 22 0 26 9" fill="#80975A" />
-            <path d="M42 34c-1-12 5-20 15-22 4 11-2 21-12 25" fill="#6F874A" />
-            <path d="M36 51c-12 4-20 1-24-8 9-6 20-3 26 5" fill="#91A66A" />
-            <path d="M46 25c-1-10 4-16 12-18 3 9-1 16-9 20" fill="#849B5C" />
-            <path d="M31 58c-7 2-12 0-15-5 6-4 12-2 17 2" fill="#71894A" />
-            <circle cx="55" cy="34" r="4" fill="#B94A4A" />
-            <circle cx="61" cy="39" r="3.5" fill="#C65B55" />
-            <circle cx="53" cy="43" r="3" fill="#A83D42" />
-            <circle cx="56" cy="33" r="1" fill="#F4D2C8" opacity=".8" />
-            <circle cx="62" cy="38" r=".9" fill="#F4D2C8" opacity=".8" />
+            <path d="M36 61C36 48 37 34 41 17M37 47C29 42 23 36 19 29M39 39C47 35 53 29 57 22" stroke="#788C50" strokeWidth="2" strokeLinecap="round" />
+            <path d="M38 51C28 53 20 49 17 41c7-7 18-5 23 2" fill="#84995E" />
+            <path d="M39 48c8-5 17-4 22 2-5 8-14 10-23 4" fill="#71894D" />
+            <path d="M38 39c-9 1-16-4-18-12 8-5 17-1 21 6" fill="#91A66A" />
+            <path d="M41 36c7-6 16-6 21-1-4 8-12 11-21 7" fill="#7A9254" />
+            <path d="M40 28c-7 0-12-5-12-11 7-4 14 0 16 6" fill="#879D5C" />
+            <path d="M18 42c6 3 12 5 19 5m-15-20c5 2 10 5 17 10m-8-18c4 2 7 5 10 9m-1 13c5-3 10-5 16-6m-14-4c5-4 10-6 15-7" stroke="#607846" strokeWidth="1" strokeLinecap="round" opacity=".7" />
+            <circle cx="49" cy="18" r="4.2" fill="#F4F0D9" stroke="#B8B9A4" strokeWidth="1.2" />
+            <circle cx="57" cy="19" r="3.8" fill="#FBF8E8" stroke="#B8B9A4" strokeWidth="1.2" />
+            <circle cx="54" cy="27" r="4" fill="#EFEBD4" stroke="#B8B9A4" strokeWidth="1.2" />
+            <circle cx="50" cy="17" r="1.1" fill="#FFF" />
+            <circle cx="58" cy="18" r="1" fill="#FFF" />
+            <circle cx="55" cy="26" r="1" fill="#FFF" />
           </svg>
         </span>
       ))}

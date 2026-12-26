@@ -7,8 +7,8 @@
 
 @keyframes seasonal-mistletoe-fall {
   0% { transform: translate3d(0, -12vh, 0) rotate(-20deg); opacity: 0; }
-  10% { opacity: 0.38; }
-  88% { opacity: 0.38; }
+  10% { opacity: 0.46; }
+  88% { opacity: 0.46; }
   100% { transform: translate3d(7vw, 112vh, 0) rotate(340deg); opacity: 0; }
 }
 
@@ -25,7 +25,7 @@
   position: absolute;
   top: -12vh;
   display: block;
-  width: clamp(30px, 4vw, 54px);
+  width: clamp(36px, 5vw, 60px);
   animation: seasonal-mistletoe-fall 20s linear infinite;
   will-change: transform, opacity;
 }

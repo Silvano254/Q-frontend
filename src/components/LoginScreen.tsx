@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import SeasonalLogo from "./SeasonalLogo";
-import SeasonalMistletoe from "./SeasonalMistletoe";
+import SeasonalSnowfall from "./SeasonalSnowfall";
 import { 
   Shield, 
   User, 
@@ -62,7 +62,7 @@ export default function LoginScreen({
 
   return (
     <div className="min-h-screen w-full bg-white flex flex-col justify-between p-4 sm:p-8 md:p-12 font-sans relative overflow-x-hidden">
-      <SeasonalMistletoe />
+      <SeasonalSnowfall />
       {/* Top gold accent line across top of screen */}
       <div className="absolute top-0 inset-x-0 z-10 h-1.5 bg-gradient-to-r from-[#D4AF37] via-amber-200 to-[#80237E]" />
 

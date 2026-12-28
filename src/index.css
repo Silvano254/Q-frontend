@@ -5,14 +5,14 @@
   100% { transform: translateX(300%); }
 }
 
-@keyframes seasonal-mistletoe-fall {
+@keyframes seasonal-snowfall-fall {
   0% { transform: translate3d(0, -12vh, 0) rotate(-20deg); opacity: 0; }
   10% { opacity: 0.46; }
   88% { opacity: 0.46; }
   100% { transform: translate3d(7vw, 112vh, 0) rotate(340deg); opacity: 0; }
 }
 
-.seasonal-mistletoe-layer {
+.seasonal-snowfall-layer {
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -21,29 +21,29 @@
   contain: strict;
 }
 
-.seasonal-mistletoe-piece {
+.seasonal-snowfall-piece {
   position: absolute;
   top: -12vh;
   display: block;
   width: clamp(36px, 5vw, 60px);
-  animation: seasonal-mistletoe-fall 20s linear infinite;
+  animation: seasonal-snowfall-fall 20s linear infinite;
   will-change: transform, opacity;
 }
 
-.seasonal-mistletoe-piece svg {
+.seasonal-snowfall-piece svg {
   display: block;
   width: 100%;
   filter: drop-shadow(0 1px 2px rgb(38 54 24 / 12%));
 }
 
-.seasonal-mistletoe-piece--one { left: 6%; animation-delay: -13s; animation-duration: 23s; }
-.seasonal-mistletoe-piece--two { left: 19%; animation-delay: -4s; animation-duration: 19s; }
-.seasonal-mistletoe-piece--three { left: 33%; animation-delay: -17s; animation-duration: 25s; }
-.seasonal-mistletoe-piece--four { left: 47%; animation-delay: -8s; animation-duration: 21s; }
-.seasonal-mistletoe-piece--five { left: 62%; animation-delay: -2s; animation-duration: 24s; }
-.seasonal-mistletoe-piece--six { left: 74%; animation-delay: -15s; animation-duration: 18s; }
-.seasonal-mistletoe-piece--seven { left: 86%; animation-delay: -10s; animation-duration: 26s; }
-.seasonal-mistletoe-piece--eight { left: 94%; animation-delay: -20s; animation-duration: 22s; }
+.seasonal-snowfall-piece--one { left: 6%; animation-delay: -13s; animation-duration: 23s; }
+.seasonal-snowfall-piece--two { left: 19%; animation-delay: -4s; animation-duration: 19s; }
+.seasonal-snowfall-piece--three { left: 33%; animation-delay: -17s; animation-duration: 25s; }
+.seasonal-snowfall-piece--four { left: 47%; animation-delay: -8s; animation-duration: 21s; }
+.seasonal-snowfall-piece--five { left: 62%; animation-delay: -2s; animation-duration: 24s; }
+.seasonal-snowfall-piece--six { left: 74%; animation-delay: -15s; animation-duration: 18s; }
+.seasonal-snowfall-piece--seven { left: 86%; animation-delay: -10s; animation-duration: 26s; }
+.seasonal-snowfall-piece--eight { left: 94%; animation-delay: -20s; animation-duration: 22s; }
 
 .binti-progress-indeterminate {
   width: 35%;

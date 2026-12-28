@@ -11,6 +11,7 @@ import PaymentsModule from "./components/PaymentsModule";
 import ReportsAnalyticsModule from "./components/ReportsAnalyticsModule";
 import SettingsModule from "./components/SettingsModule";
 import LoginScreen from "./components/LoginScreen";
+import SeasonalMistletoe from "./components/SeasonalMistletoe";
 import BintiAiAssistantModal from "./components/BintiAiAssistantModal";
 import { apiRequest, clearAuthToken, setAuthToken, getAuthToken } from "./services/apiClient";
 import { Client, ProductService, Quote, Invoice, CompanySettings, PaymentRecord, AuditLogEntry } from "./types";
@@ -1503,7 +1504,8 @@ export default function App() {
 
   // Live Application Workspace Layout
   return (
-    <div className="flex h-screen bg-[#F8F9FA] overflow-hidden font-sans" data-privacy-shutter={privacyShutterOn ? "on" : "off"}>
+    <div className="relative isolate flex h-screen bg-[#F8F9FA] overflow-hidden font-sans" data-privacy-shutter={privacyShutterOn ? "on" : "off"}>
+      <SeasonalMistletoe />
       {/* Sidebar Navigation Panel */}
       <Sidebar 
         activeTab={activeTab} 
@@ -1516,7 +1518,7 @@ export default function App() {
       />
 
       {/* Main Container Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="relative z-10 flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Sticky Top Navigation Bar */}
         <TopBar 
           globalSearch={globalSearch}

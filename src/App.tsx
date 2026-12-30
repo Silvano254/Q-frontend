@@ -12,11 +12,13 @@ import ReportsAnalyticsModule from "./components/ReportsAnalyticsModule";
 import SettingsModule from "./components/SettingsModule";
 import LoginScreen from "./components/LoginScreen";
 import SeasonalSnowfall from "./components/SeasonalSnowfall";
+import NewYearCelebration from "./components/NewYearCelebration";
 import BintiAiAssistantModal from "./components/BintiAiAssistantModal";
 import { apiRequest, clearAuthToken, setAuthToken, getAuthToken } from "./services/apiClient";
 import { Client, ProductService, Quote, Invoice, CompanySettings, PaymentRecord, AuditLogEntry } from "./types";
 import { AgentAction, isMutationAction } from "./services/geminiService";
 import { normalizeMultilineText, generateNextDocumentNumber } from "./utils/text";
+import { isNewYearCelebrationSeason } from "./utils/seasonal";
 
 const NAVIGATION_TABS = ["dashboard", "quotes", "invoices", "clients", "products", "payments", "reports", "analytics", "settings"] as const;
 
@@ -34,6 +36,7 @@ export default function App() {
     return saved ? JSON.parse(saved) : null;
   });
   const [isSigningIn, setIsSigningIn] = useState(false);
+  const [showNewYearCelebration, setShowNewYearCelebration] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authSuccessMsg, setAuthSuccessMsg] = useState<string | null>(null);
   const [sessionTimeoutMsg, setSessionTimeoutMsg] = useState<string | null>(() => {
@@ -529,6 +532,7 @@ export default function App() {
       );
       setAuthToken(data.token);
       setIsAuthenticated(true);
+      setShowNewYearCelebration(isNewYearCelebrationSeason(new Date()));
       setCurrentUser(data.user);
       localStorage.setItem('binti_user', JSON.stringify(data.user));
 
@@ -561,6 +565,7 @@ export default function App() {
 
   const handleLogout = async () => {
     setIsAuthenticated(false);
+    setShowNewYearCelebration(false);
     setCurrentUser(null);
     localStorage.removeItem("binti_user");
     localStorage.removeItem("binti_saved_session_state");
@@ -1506,6 +1511,9 @@ export default function App() {
   return (
     <div className="relative isolate flex h-screen bg-[#F8F9FA] overflow-hidden font-sans" data-privacy-shutter={privacyShutterOn ? "on" : "off"}>
       <SeasonalSnowfall />
+      {showNewYearCelebration && (
+        <NewYearCelebration onDismiss={() => setShowNewYearCelebration(false)} />
+      )}
       {/* Sidebar Navigation Panel */}
       <Sidebar 
         activeTab={activeTab} 

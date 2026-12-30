@@ -45,6 +45,97 @@
 .seasonal-snowfall-piece--seven { left: 86%; animation-delay: -10s; animation-duration: 26s; }
 .seasonal-snowfall-piece--eight { left: 94%; animation-delay: -20s; animation-duration: 22s; }
 
+@keyframes new-year-confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--confetti-x)), calc(-50% + var(--confetti-y))) scale(.55) rotate(var(--confetti-rotation));
+  }
+}
+
+.new-year-celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.new-year-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.new-year-confetti-piece {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: var(--confetti-size);
+  height: calc(var(--confetti-size) * 1.65);
+  border-radius: 2px;
+  background: var(--confetti-color);
+  animation: new-year-confetti-burst 2.8s cubic-bezier(.15, .65, .35, 1) var(--confetti-delay) both;
+}
+
+.new-year-message {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: min(90vw, 32rem);
+  padding: 2rem 2.5rem;
+  transform: translateX(-50%);
+  border: 1px solid rgb(212 175 55 / 45%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 20px 60px rgb(17 24 39 / 18%);
+  text-align: center;
+  animation: fadeIn .35s ease-out both;
+  pointer-events: auto;
+}
+
+.new-year-eyebrow {
+  color: #80237E;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.new-year-message h1 {
+  margin: .4rem 0;
+  color: #581C87;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.new-year-message p {
+  margin: .6rem 0 0;
+  color: #4B5563;
+  font-size: .95rem;
+}
+
+.new-year-dismiss {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 9999px;
+  color: #6B7280;
+  cursor: pointer;
+}
+
+.new-year-dismiss:hover {
+  background: #F3F4F6;
+  color: #111827;
+}
+
 .binti-progress-indeterminate {
   width: 35%;
   animation: binti-progress-indeterminate 1.2s ease-in-out infinite;

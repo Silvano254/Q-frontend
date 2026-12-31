@@ -1,24 +1,25 @@
 import { useEffect, type CSSProperties } from "react";
-import { X } from "lucide-react";
 
-const colors = ["#80237E", "#D4AF37", "#EC4899", "#38BDF8", "#22C55E", "#F97316"];
-const confetti = Array.from({ length: 64 }, (_, index) => {
-  const angle = (index / 64) * Math.PI * 2;
-  const distance = 130 + ((index * 37) % 180);
+const fireworkColors = ["#80237E", "#D4AF37", "#38BDF8"];
+const fireworks = fireworkColors.map((color, fireworkIndex) => ({
+  id: fireworkIndex,
+  sparks: Array.from({ length: 18 }, (_, sparkIndex) => {
+    const angle = (sparkIndex / 18) * Math.PI * 2;
+    const distance = 55 + ((sparkIndex * 17) % 48);
 
-  return {
-    id: index,
-    color: colors[index % colors.length],
-    style: {
-      "--confetti-x": `${Math.cos(angle) * distance}px`,
-      "--confetti-y": `${Math.sin(angle) * distance}px`,
-      "--confetti-rotation": `${(index % 2 ? 1 : -1) * (360 + index * 23)}deg`,
-      "--confetti-delay": `${(index % 8) * 18}ms`,
-      "--confetti-size": `${6 + (index % 4) * 2}px`,
-      "--confetti-color": colors[index % colors.length],
-    } as CSSProperties,
-  };
-});
+    return {
+      id: sparkIndex,
+      style: {
+        "--spark-x": `${Math.cos(angle) * distance}px`,
+        "--spark-y": `${Math.sin(angle) * distance}px`,
+        "--spark-angle": `${(angle * 180) / Math.PI}deg`,
+        "--spark-length": `${8 + (sparkIndex % 4) * 2}px`,
+        "--spark-color": color,
+        "--firework-delay": `${fireworkIndex * 700}ms`,
+      } as CSSProperties,
+    };
+  }),
+}));
 
 interface NewYearCelebrationProps {
   onDismiss: () => void;
@@ -26,29 +27,26 @@ interface NewYearCelebrationProps {
 
 export default function NewYearCelebration({ onDismiss }: NewYearCelebrationProps) {
   useEffect(() => {
-    const timer = window.setTimeout(onDismiss, 5500);
+    const timer = window.setTimeout(onDismiss, 7000);
     return () => window.clearTimeout(timer);
   }, [onDismiss]);
 
+  const newYear = new Date().getFullYear();
+
   return (
     <div className="new-year-celebration">
-      <div className="new-year-confetti" aria-hidden="true">
-        {confetti.map(({ id, style }) => (
-          <span className="new-year-confetti-piece" key={id} style={style} />
+      <div className="new-year-fireworks" aria-hidden="true">
+        {fireworks.map(({ id, sparks }) => (
+          <div className={`new-year-firework new-year-firework--${id + 1}`} key={id}>
+            {sparks.map(({ id: sparkId, style }) => (
+              <span className="new-year-firework-spark" key={sparkId} style={style} />
+            ))}
+          </div>
         ))}
       </div>
       <div className="new-year-message" role="status" aria-live="polite">
-        <button
-          type="button"
-          className="new-year-dismiss"
-          onClick={onDismiss}
-          aria-label="Dismiss New Year celebration"
-        >
-          <X size={18} />
-        </button>
-        <span className="new-year-eyebrow">A fresh start awaits</span>
-        <h1>Happy New Year!</h1>
-        <p>Wishing you a bright and successful year ahead.</p>
+        <p>Happy New Year</p>
+        <h1>{newYear}</h1>
       </div>
     </div>
   );

@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import SeasonalLogo from "./SeasonalLogo";
 import SeasonalSnowfall from "./SeasonalSnowfall";
+import NewYearCelebration from "./NewYearCelebration";
+import { isNewYearCelebrationSeason } from "../utils/seasonal";
 import { 
   Shield, 
   User, 
@@ -37,6 +39,10 @@ export default function LoginScreen({
   const [authPassword, setAuthPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
+  const [showNewYearCelebration, setShowNewYearCelebration] = useState(() =>
+    isNewYearCelebrationSeason(new Date()),
+  );
+  const dismissNewYearCelebration = useCallback(() => setShowNewYearCelebration(false), []);
 
   // Close help modal on Escape key
   useEffect(() => {
@@ -63,6 +69,9 @@ export default function LoginScreen({
   return (
     <div className="min-h-screen w-full bg-white flex flex-col justify-between p-4 sm:p-8 md:p-12 font-sans relative overflow-x-hidden">
       <SeasonalSnowfall />
+      {showNewYearCelebration && (
+        <NewYearCelebration onDismiss={dismissNewYearCelebration} />
+      )}
       {/* Top gold accent line across top of screen */}
       <div className="absolute top-0 inset-x-0 z-10 h-1.5 bg-gradient-to-r from-[#D4AF37] via-amber-200 to-[#80237E]" />
 

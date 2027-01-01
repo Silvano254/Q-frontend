@@ -73,6 +73,7 @@ export default function App() {
       setToast(null);
     }, durationMs);
   }, []);
+  const dismissNewYearCelebration = useCallback(() => setShowNewYearCelebration(false), []);
 
   // AI Assistant Drawer & Onboarding States
   const [isAiAssistantOpen, setIsAiAssistantOpen] = useState(false);
@@ -432,6 +433,7 @@ export default function App() {
         );
         if (data && data.valid) {
           setIsAuthenticated(true);
+          setShowNewYearCelebration(isNewYearCelebrationSeason(new Date()));
           setCurrentUser(data.user);
           localStorage.setItem("binti_user", JSON.stringify(data.user));
           await fetchAllData();
@@ -460,6 +462,7 @@ export default function App() {
           }
         } else {
           setIsAuthenticated(true);
+          setShowNewYearCelebration(isNewYearCelebrationSeason(new Date()));
           setCurrentUser(JSON.parse(storedUser));
           showToast(`Session check warning: ${msg}`, "warning");
           await fetchAllData();
@@ -1512,7 +1515,7 @@ export default function App() {
     <div className="relative isolate flex h-screen bg-[#F8F9FA] overflow-hidden font-sans" data-privacy-shutter={privacyShutterOn ? "on" : "off"}>
       <SeasonalSnowfall />
       {showNewYearCelebration && (
-        <NewYearCelebration onDismiss={() => setShowNewYearCelebration(false)} />
+        <NewYearCelebration onDismiss={dismissNewYearCelebration} />
       )}
       {/* Sidebar Navigation Panel */}
       <Sidebar 
